@@ -26,10 +26,22 @@ RemotePad starts its own hidden VIIPER server on `127.0.0.1:3262` (API) and `127
 
 > Make sure no other tool is exposing a virtual DS4 at the same time, otherwise Remote Play may pick the wrong one.
 
+## The window
+
+RemotePad shows a small dark window with a gamepad drawn in pink tiles. Buttons light up as you press them, sticks glow as you move them, and everything dims when no controller is connected. Below it there is a short log and a status bar.
+
+Closing the window keeps RemotePad running in the system tray. Right-click the tray icon for:
+
+- **Show RemotePad**
+- **Start with Windows** (adds/removes a `RemotePad` entry under `HKCU\...\CurrentVersion\Run`, started with `-minimized`)
+- **Quit**
+
+Only one instance can run at a time.
+
 Options:
 
 ```
-RemotePad.exe -api 127.0.0.1:3262 -usb 127.0.0.1:3261
+RemotePad.exe -api 127.0.0.1:3262 -usb 127.0.0.1:3261 -minimized
 ```
 
 ## Mapping
@@ -52,7 +64,7 @@ Rumble from the game is forwarded to the Xbox controller. If the controller disc
 
 ```
 go test ./...
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o RemotePad.exe .
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o RemotePad.exe .
 ```
 
 ## Credits
