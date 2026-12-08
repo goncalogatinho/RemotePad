@@ -72,8 +72,22 @@ The Xbox button works because RemotePad reads the controller with `XInputGetStat
 
 - Windows 10 or 11, 64-bit
 - The **usbip-win2** driver, which VIIPER needs (see the [VIIPER docs](https://github.com/Alia5/VIIPER))
+- An **older (downgraded) version of PS Remote Play**, see below
 - `viiper.exe` **v0.9.0**, from the [VIIPER releases](https://github.com/Alia5/VIIPER/releases/tag/v0.9.0)
   (`viiper-windows-amd64.exe`, SHA-256 `142c144f6abee8b8a5f6a1abbc7018683444de71d2e45102cde6aaab9b2223e6`)
+
+### About the PS Remote Play version
+
+RemotePad was made for, and tested with, an **older version of PS Remote Play**, installed by downgrading the
+official app. Recent versions are stricter about which controllers they accept, so a virtual DS4 may not work there.
+
+There is a catch: when an old version connects, Sony's servers ask it to update and will not let you play until you
+do. To keep using it, the old version has to be patched so that it **reports itself as the latest version** to the
+servers, which then stop forcing the update. RemotePad does not do any of this: it does not include, download or
+modify PS Remote Play. Setting up the downgraded version is up to you.
+
+> **Note:** running a modified PS Remote Play is not supported by Sony and may go against its terms of use. Do it
+> at your own risk.
 
 ### Steps
 
@@ -173,8 +187,10 @@ $env:REMOTEPAD_ASSETS=1; go test -run TestWriteAssets
 
 RemotePad is a small personal project. Worth knowing:
 
-- **Tested on one setup:** an Xbox Series X|S controller and a specific (older) version of PS Remote Play on
-  Windows 11.
+- **Tested on one setup:** an Xbox Series X|S controller and a downgraded PS Remote Play (patched to report the
+  latest version) on Windows 11.
+- **Depends on that old Remote Play.** If Sony changes how its servers check the version, the downgraded app may stop
+  connecting, and with it RemotePad stops being useful.
 - **Only XInput controllers.** Xbox controllers and anything with an XInput mode work; DualShock, DualSense and
   Switch controllers do not (and do not need to: Remote Play or other tools handle them).
 - **One controller,** the first one found.
